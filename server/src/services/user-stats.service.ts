@@ -24,12 +24,14 @@ interface CancelPayload {
 
 
 const calculateReputation = (stats: IUserStats): number => {
-  return (
+  const score = (
     stats.completedDeals * 5 +
     stats.averageRating * 20 +
     stats.totalShipments * 2 -
     stats.cancelDeals * 3
   );
+  // Ensure the score remains within the schema limits (0 to 1000)
+  return Math.max(0, Math.min(1000, score));
 };
 
 export const handleSellerDealCompleted = async (
