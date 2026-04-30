@@ -1,14 +1,16 @@
-# Reyu Diamond App (BE)
+## 💎 Reyu Diamond App
 
-Reyu Diamond App is a role-based marketplace app with secure auth, KYC management, and a scalable MongoDB + Firebase backend.
+Reyu Diamond App is a secure, role-based marketplace designed for seamless diamond trading between verified users.
 
-[![Node.js](https://img.shields.io/badge/Node.js-18%2B-brightgreen)](https://nodejs.org)
-[![Express](https://img.shields.io/badge/Express-5.x-red)](https://expressjs.com)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue)](https://typescriptlang.org)
-[![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-green)](https://mongodb.com)
-[![Stripe](https://img.shields.io/badge/Stripe-Payments-purple)](https://stripe.com)
+### 🚀 Key Features
+- 🔐 Secure authentication with role-based access control (RBAC)
+- 🪪 KYC management for verified and trusted transactions
+- ⚡ Scalable backend using MongoDB and Firebase
+- 🔄 Real-time data handling and updates
+- 🛡️ Production-ready architecture focused on security and performance
 
-Reyu Jewels BE is a production-ready **diamond/jewels B2B marketplace backend**. Supports role-based trading: retailers/wholesalers/manufacturers/brokers with auctions, direct deals, escrow, KYC, real-time chat, ads, ratings, notifications, and admin tools.
+### 🧠 Overview
+The system is built to ensure trust, compliance, and efficiency in diamond trading workflows. Its modular backend architecture allows easy scalability and integration with future services.
 
 ## ✨ Features
 - 🔐 **Secure Auth**: JWT, email/OTP verification, password reset
