@@ -13,6 +13,8 @@ import { stripeWebhookController } from "./controllers/stripe.webhook.controller
 import { initAuctionCron } from "./cron/auction.cron.js";
 import logger from "./utils/logger";
 
+import { setIO } from "./socket/io.instance";
+
 dotenv.config();
 connectDB();
 
@@ -79,6 +81,9 @@ export const io = new Server(server, {
     credentials: true,
   },
 });
+
+// ✅ ADD THIS LINE (VERY IMPORTANT)
+setIO(io);
 
 // call your socket setup function
 setupSocket(io);

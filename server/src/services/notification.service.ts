@@ -4,7 +4,7 @@ import { messaging } from "../config/firebase";
 import admin from "firebase-admin";
 import logger from "../utils/logger";
 import mongoose from "mongoose";
-import { getIO } from "../socket/socket";
+import { getIO } from "../socket/io.instance";
 
 export type NotificationType = INotification["type"];
 
@@ -49,7 +49,17 @@ export class NotificationService {
       // 🔥 Real-time Socket Emit
       const io = getIO();
       if (io) {
+        // existing notification (KEEP THIS)
         io.to(recipientId.toString()).emit("new_notification", notification);
+
+        // ✅ ADD THIS BELOW (chat-specific socket event)
+        if (type === "CHAT") {
+          io.to(recipientId.toString()).emit("newMessage", {
+            conversationId: data?.conversationId,
+            text: body,
+            senderId,
+          });
+        }
       }
 
       // 2. Fetch User FCM Tokens

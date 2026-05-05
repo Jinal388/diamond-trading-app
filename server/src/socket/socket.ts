@@ -2,41 +2,13 @@ import { Server } from "socket.io";
 import jwt from "jsonwebtoken";
 import * as ChatService from "../services/chat.service";
 
-let ioInstance: Server; // ✅ GLOBAL IO
-
-// ======================
-// INIT SOCKET
-// ======================
-export const initSocket = (server: any) => {
-  ioInstance = new Server(server, {
-    cors: {
-      origin: "*",
-    },
-  });
-
-  setupSocket(ioInstance); // attach listeners
-
-  return ioInstance;
-};
-
-// ======================
-// GET IO (USED IN SERVICES)
-// ======================
-export const getIO = () => {
-  if (!ioInstance) {
-    throw new Error("Socket.io not initialized");
-  }
-  return ioInstance;
-};
-
-// ======================
-// MAIN SOCKET LOGIC
-// ======================
 const setupSocket = (io: Server) => {
   // AUTH
   io.use((socket: any, next) => {
     try {
-      const token = socket.handshake.auth?.token;
+      const token =
+        socket.handshake.auth?.token ||
+        socket.handshake.query?.token;
 
       console.log("🔐 Incoming token:", token);
 
