@@ -22,7 +22,7 @@ const app: Application = express();
 
 // CORS options
 const corsOptions: CorsOptions = {
-  origin: process.env.CORS_ORIGIN || 'http://localhost:5173',
+  origin: "*", // Allow all origins (adjust as needed for production)
   credentials: true
 };
 

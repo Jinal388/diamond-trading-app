@@ -12,7 +12,7 @@ const seedAdmin = async () => {
     await mongoose.connect(mongoUri);
     console.log("Connected to MongoDB");
 
-    const email = "admin@test.com";
+    const email = "jinaljain56811@gmail.com";
     const password = "Password123!";
 
     const existingUser = await User.findOne({ email });
@@ -24,7 +24,7 @@ const seedAdmin = async () => {
     } else {
       console.log(`Creating new verified admin: ${email}`);
       await User.create({
-        name: "Test Admin",
+        name: "Admin",
         email,
         password,
         role: "admin",
@@ -32,9 +32,7 @@ const seedAdmin = async () => {
       });
     }
 
-    console.log("Seed successful!");
-    console.log(`Email: ${email}`);
-    console.log(`Password: ${password}`);
+    console.log("Admin Seeded successful!");
     
     process.exit(0);
   } catch (err) {
